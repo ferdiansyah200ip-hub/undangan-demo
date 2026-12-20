@@ -1,0 +1,290 @@
+:root {
+  --bg: #f5efe6;
+  --text: #2c221b;
+  --accent: #8f6938;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at top, #2c2520 0%, #14110f 75%);
+  color: var(--text);
+  font-family: "Cormorant Garamond", "Georgia", serif;
+  padding: 16px;
+}
+
+.phone-frame {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 430px;
+  min-height: 760px;
+  background: var(--bg);
+  border-radius: 26px;
+  padding: 84px 20px 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  border: 1px solid rgba(143, 105, 56, 0.35);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.phone-frame::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius: 20px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.layer-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.45;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.layer-frame {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 430px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.music-btn {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 4;
+  background: rgba(255, 252, 247, 0.92);
+  color: var(--text);
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.card {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.eyebrow {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+
+.hero-photo {
+  width: 210px;
+  height: 265px;
+  object-fit: cover;
+  border-radius: 110px 110px 18px 18px;
+  margin: 6px auto 18px;
+  display: block;
+  border: 3px solid color-mix(in srgb, var(--accent) 55%, #ffffff);
+  box-shadow: 0 12px 26px rgba(44, 34, 27, 0.18);
+}
+
+h1,
+h2 {
+  margin: 0 0 8px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+h1 {
+  font-size: 34px;
+}
+
+h2 {
+  font-size: 25px;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--accent);
+  font-size: 13px;
+  margin: 10px 0 18px;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  height: 1px;
+  width: 68px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+
+.date {
+  margin: 0 0 24px;
+  font-size: 16px;
+  font-style: italic;
+}
+
+.btn {
+  background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 70%, #000));
+  color: #fffdf9;
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 26px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 8px 18px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.btn-outline {
+  margin-top: 22px;
+  width: 100%;
+  background: rgba(255, 253, 249, 0.65);
+  color: var(--text);
+  border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
+  border-radius: 999px;
+  padding: 11px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.section-block {
+  margin-top: 26px;
+  text-align: left;
+}
+
+.section-block .eyebrow {
+  text-align: center;
+}
+
+.events,
+.gifts,
+.wishes {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+  text-align: left;
+}
+
+.event-item,
+.gift-item,
+.wish-item {
+  position: relative;
+  background: linear-gradient(180deg, rgba(255, 253, 249, 0.92), rgba(249, 243, 233, 0.85));
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+  border-left: 4px solid var(--accent);
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: 0 6px 16px rgba(44, 34, 27, 0.06);
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+.event-item strong,
+.gift-item strong,
+.wish-item strong {
+  font-size: 15px;
+  color: var(--text);
+}
+
+.event-item p,
+.gift-item p,
+.wish-item p {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: color-mix(in srgb, var(--text) 85%, transparent);
+}
+
+.gift-item p {
+  margin-bottom: 10px;
+}
+
+.event-item a {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.btn-sm {
+  background: var(--accent);
+  color: #fffdf9;
+  border: 0;
+  border-radius: 999px;
+  padding: 7px 15px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rsvp-form {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+.rsvp-form input,
+.rsvp-form select,
+.rsvp-form textarea {
+  width: 100%;
+  padding: 11px 13px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  background: rgba(255, 253, 249, 0.94);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.rsvp-feedback {
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 600;
+  text-align: center;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+.wish-item span {
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+.hidden {
+  display: none;
+}

@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Undangan Digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="phone-frame">
+    <div class="layer-bg" id="layer-bg" aria-hidden="true"></div>
+    <img
+      class="layer-frame"
+      id="layer-frame"
+      alt=""
+      aria-hidden="true"
+      onerror="this.style.display='none'"
+    />
+
+    <button
+      type="button"
+      class="music-btn hidden"
+      id="music-btn"
+      aria-label="Toggle Musik"
+    >
+      Musik: Off
+    </button>
+
+    <section class="hero card" id="cover">
+      <p class="eyebrow" id="guest-greeting">Kepada Yth. Tamu Undangan</p>
+      <img
+        class="hero-photo"
+        id="hero-photo"
+        alt="Foto Mempelai"
+        onerror="this.style.display='none'"
+      />
+      <h1 id="couple-names">Mempelai</h1>
+      <p class="date" id="event-date"></p>
+      <button type="button" class="btn" id="open-btn">Buka Undangan</button>
+    </section>
+
+    <section class="card hidden" id="content">
+      <p class="eyebrow" id="label-event">Detail Acara</p>
+      <h2 id="couple-full"></h2>
+      <div class="divider" aria-hidden="true">✦</div>
+      <div id="events-list" class="events"></div>
+
+      <div class="section-block" id="gifts-section">
+        <p class="eyebrow" id="label-gifts">Amplop Digital</p>
+        <div id="gifts-list" class="gifts"></div>
+      </div>
+
+      <div class="section-block" id="rsvp-section">
+        <p class="eyebrow" id="label-rsvp">Konfirmasi Kehadiran (RSVP)</p>
+        <form id="rsvp-form" class="rsvp-form">
+          <input type="text" id="rsvp-name" placeholder="Nama kamu" required />
+          <select id="rsvp-status">
+            <option value="Hadir">Hadir</option>
+            <option value="Ragu-ragu">Ragu-ragu</option>
+            <option value="Tidak Hadir">Tidak Hadir</option>
+          </select>
+          <textarea
+            id="rsvp-wish"
+            rows="3"
+            placeholder="Ucapan & doa untuk mempelai"
+            required
+          ></textarea>
+          <button type="submit" class="btn" id="rsvp-submit">Kirim Ucapan</button>
+        </form>
+        <p class="rsvp-feedback" id="rsvp-feedback" aria-live="polite"></p>
+        <div id="wishes-list" class="wishes"></div>
+      </div>
+
+      <button type="button" class="btn-outline" id="back-btn">Kembali ke Cover</button>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script>
+    const cfg = window.INVITATION_CONFIG;
+    if (cfg) {
+      const isEn = cfg.locale === "en";
+      document.documentElement.lang = isEn ? "en" : "id";
+      document.title = isEn ? "Wedding Invitation" : "Undangan Digital";
+
+      if (cfg.colors) {
+        const root = document.documentElement.style;
+        if (cfg.colors.bg) root.setProperty("--bg", cfg.colors.bg);
+        if (cfg.colors.text) root.setProperty("--text", cfg.colors.text);
+        if (cfg.colors.accent) root.setProperty("--accent", cfg.colors.accent);
+      }
+
+      document.getElementById("open-btn").textContent = isEn ? "Open Invitation" : "Buka Undangan";
+      document.getElementById("label-event").textContent = isEn ? "Event Details" : "Detail Acara";
+      document.getElementById("label-gifts").textContent = isEn ? "Wedding Gift" : "Amplop Digital";
+      document.getElementById("label-rsvp").textContent = isEn ? "RSVP & Wishes" : "Konfirmasi Kehadiran (RSVP)";
+      document.getElementById("rsvp-name").placeholder = isEn ? "Your name" : "Nama kamu";
+      document.getElementById("rsvp-wish").placeholder = isEn ? "Write your wishes" : "Ucapan & doa untuk mempelai";
+      document.getElementById("rsvp-submit").textContent = isEn ? "Send Wishes" : "Kirim Ucapan";
+      document.getElementById("back-btn").textContent = isEn ? "Back to Cover" : "Kembali ke Cover";
+
+      const statusSelect = document.getElementById("rsvp-status");
+      statusSelect.innerHTML = isEn
+        ? `<option value="Attending">Attending</option><option value="Maybe">Maybe</option><option value="Not Attending">Not Attending</option>`
+        : `<option value="Hadir">Hadir</option><option value="Ragu-ragu">Ragu-ragu</option><option value="Tidak Hadir">Tidak Hadir</option>`;
+
+      const params = new URLSearchParams(window.location.search);
+      const guest = params.get("to");
+      const greetingEl = document.getElementById("guest-greeting");
+      greetingEl.textContent = guest
+        ? (isEn ? `Dear ${guest}` : `Kepada Yth. ${guest}`)
+        : (isEn ? "Dear Honored Guest" : "Kepada Yth. Tamu Undangan");
+
+      if (cfg.couple) {
+        document.getElementById("couple-names").textContent = `${cfg.couple.bride || ""} & ${cfg.couple.groom || ""}`;
+        document.getElementById("couple-full").textContent = `${cfg.couple.brideFull || ""} & ${cfg.couple.groomFull || ""}`;
+        document.getElementById("event-date").textContent = cfg.couple.eventDateText || "";
+      }
+
+      if (cfg.assets) {
+        if (cfg.assets.bgTexture) {
+          document.getElementById("layer-bg").style.backgroundImage = `url("${cfg.assets.bgTexture}")`;
+        }
+        if (cfg.assets.frameTop) {
+          document.getElementById("layer-frame").src = cfg.assets.frameTop;
+        }
+        if (cfg.assets.heroPhoto) {
+          document.getElementById("hero-photo").src = cfg.assets.heroPhoto;
+        }
+      }
+
+      const eventsList = document.getElementById("events-list");
+      (cfg.events || []).forEach((ev) => {
+        const item = document.createElement("div");
+        item.className = "event-item";
+
+        const title = document.createElement("strong");
+        title.textContent = ev.title || "";
+        const time = document.createElement("p");
+        time.textContent = ev.time || "";
+        const place = document.createElement("p");
+        place.textContent = ev.place || "";
+        const link = document.createElement("a");
+        link.href = ev.mapsUrl || "#";
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = isEn ? "Open Map" : "Lihat Lokasi";
+
+        item.append(title, time, place, link);
+        eventsList.appendChild(item);
+      });
+
+      const giftsSection = document.getElementById("gifts-section");
+      const giftsList = document.getElementById("gifts-list");
+      const gifts = cfg.gifts || [];
+      if (gifts.length === 0) {
+        giftsSection.classList.add("hidden");
+      } else {
+        gifts.forEach((g) => {
+          const card = document.createElement("div");
+          card.className = "gift-item";
+
+          const bank = document.createElement("strong");
+          bank.textContent = g.bank || "";
+          const acc = document.createElement("p");
+          acc.textContent = `${g.accountNumber || ""} — a.n. ${g.accountHolder || ""}`;
+
+          const copyBtn = document.createElement("button");
+          copyBtn.type = "button";
+          copyBtn.className = "btn-sm";
+          copyBtn.textContent = isEn ? "Copy Account" : "Salin Rekening";
+          copyBtn.addEventListener("click", async () => {
+            const textToCopy = g.accountNumber || "";
+            try {
+              await navigator.clipboard.writeText(textToCopy);
+            } catch {
+              const temp = document.createElement("textarea");
+              temp.value = textToCopy;
+              document.body.appendChild(temp);
+              temp.select();
+              document.execCommand("copy");
+              temp.remove();
+            }
+            copyBtn.textContent = isEn ? "Copied!" : "Tersalin!";
+            setTimeout(() => {
+              copyBtn.textContent = isEn ? "Copy Account" : "Salin Rekening";
+            }, 1800);
+          });
+
+          card.append(bank, acc, copyBtn);
+          giftsList.appendChild(card);
+        });
+      }
+
+      const musicBtn = document.getElementById("music-btn");
+      let audio = null;
+      if (cfg.audio && cfg.audio.src) {
+        audio = new Audio(cfg.audio.src);
+        audio.loop = true;
+        musicBtn.classList.remove("hidden");
+        musicBtn.textContent = isEn ? "Music: Off" : "Musik: Off";
+
+        musicBtn.addEventListener("click", async () => {
+          if (audio.paused) {
+            try {
+              await audio.play();
+              musicBtn.textContent = isEn ? "Music: On" : "Musik: On";
+            } catch {
+              musicBtn.textContent = isEn ? "Audio Unavailable" : "Audio Gagal";
+            }
+          } else {
+            audio.pause();
+            musicBtn.textContent = isEn ? "Music: Off" : "Musik: Off";
+          }
+        });
+      }
+
+      const coverEl = document.getElementById("cover");
+      const contentEl = document.getElementById("content");
+
+      document.getElementById("open-btn").addEventListener("click", async () => {
+        coverEl.classList.add("hidden");
+        contentEl.classList.remove("hidden");
+        contentEl.scrollIntoView({ behavior: "smooth", block: "start" });
+
+        if (audio && audio.paused) {
+          try {
+            await audio.play();
+            musicBtn.textContent = isEn ? "Music: On" : "Musik: On";
+          } catch {}
+        }
+      });
+
+      document.getElementById("back-btn").addEventListener("click", () => {
+        contentEl.classList.add("hidden");
+        coverEl.classList.remove("hidden");
+      });
+
+      const storageKey = `rsvp_${cfg.themeId || "default"}`;
+      const wishesList = document.getElementById("wishes-list");
+      const rsvpForm = document.getElementById("rsvp-form");
+      const rsvpFeedback = document.getElementById("rsvp-feedback");
+
+      const loadWishes = () => {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(storageKey) || "[]");
+          return Array.isArray(parsed) ? parsed : [];
+        } catch {
+          return [];
+        }
+      };
+
+      const renderWishes = () => {
+        const saved = loadWishes();
+        wishesList.innerHTML = "";
+        saved.forEach((item) => {
+          const box = document.createElement("div");
+          box.className = "wish-item";
+
+          const nameEl = document.createElement("strong");
+          nameEl.textContent = item.name || "";
+          const statusEl = document.createElement("span");
+          statusEl.textContent = ` (${item.status || ""})`;
+          const wishEl = document.createElement("p");
+          wishEl.textContent = item.wish || "";
+
+          box.append(nameEl, statusEl, wishEl);
+          wishesList.appendChild(box);
+        });
+      };
+
+      if (guest) {
+        document.getElementById("rsvp-name").value = guest;
+      }
+      renderWishes();
+
+      rsvpForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("rsvp-name").value.trim();
+        const status = statusSelect.value;
+        const wish = document.getElementById("rsvp-wish").value.trim();
+        if (!name || !wish) return;
+
+        const saved = loadWishes();
+        saved.unshift({ name, status, wish });
+        localStorage.setItem(storageKey, JSON.stringify(saved.slice(0, 50)));
+
+        document.getElementById("rsvp-wish").value = "";
+        rsvpFeedback.textContent = isEn
+          ? "Thank you, your RSVP & wishes are saved."
+          : "Terima kasih, konfirmasi & ucapanmu sudah tercatat.";
+        renderWishes();
+      });
+    }
+  </script>
+</body>
+</html>
