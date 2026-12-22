@@ -1,303 +1,667 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Undangan Digital</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
+  <title>Undangan Digital — Jawa Modern</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main class="phone-frame">
-    <div class="layer-bg" id="layer-bg" aria-hidden="true"></div>
-    <img
-      class="layer-frame"
-      id="layer-frame"
-      alt=""
-      aria-hidden="true"
-      onerror="this.style.display='none'"
-    />
+  <div id="curtainOverlay" class="curtain-overlay" aria-hidden="true">
+    <div class="curtain-panel curtain-left"></div>
+    <div class="curtain-panel curtain-right"></div>
+  </div>
 
-    <button
-      type="button"
-      class="music-btn hidden"
-      id="music-btn"
-      aria-label="Toggle Musik"
-    >
-      Musik: Off
-    </button>
+  <div id="appShell" class="app-shell">
+    <div class="top-frame-layer">
+      <img id="frameTopImg" alt="Bingkai atas" />
+    </div>
 
-    <section class="hero card" id="cover">
-      <p class="eyebrow" id="guest-greeting">Kepada Yth. Tamu Undangan</p>
-      <img
-        class="hero-photo"
-        id="hero-photo"
-        alt="Foto Mempelai"
-        onerror="this.style.display='none'"
-      />
-      <h1 id="couple-names">Mempelai</h1>
-      <p class="date" id="event-date"></p>
-      <button type="button" class="btn" id="open-btn">Buka Undangan</button>
-    </section>
+    <!-- COVER -->
+    <header id="coverSection" class="cover">
+      <div class="cover-arch">
+        <img id="gununganImg" class="gunungan-img" alt="Gunungan Jawa" />
+        <p id="coverTitle" class="eyebrow">WEDDING INVITATION</p>
+        <div class="arch-photo-wrap">
+          <img id="coverPhotoImg" alt="Foto mempelai" />
+        </div>
+        <h1 id="coverCouple" class="script-font cover-couple">Rara &amp; Dika</h1>
+        <p id="coverDate" class="cover-date">Sabtu, 20 Desember 2026</p>
 
-    <section class="card hidden" id="content">
-      <p class="eyebrow" id="label-event">Detail Acara</p>
-      <h2 id="couple-full"></h2>
-      <div class="divider" aria-hidden="true">✦</div>
-      <div id="events-list" class="events"></div>
+        <div class="guest-box">
+          <span id="guestLabel" class="guest-label">Kepada Yth. Bapak/Ibu/Saudara/i</span>
+          <strong id="guestName" class="guest-name">Tamu Undangan</strong>
+        </div>
 
-      <div class="section-block" id="gifts-section">
-        <p class="eyebrow" id="label-gifts">Amplop Digital</p>
-        <div id="gifts-list" class="gifts"></div>
+        <button id="openInvitationBtn" class="btn btn-primary btn-block" type="button">
+          Buka Undangan
+        </button>
       </div>
+    </header>
 
-      <div class="section-block" id="rsvp-section">
-        <p class="eyebrow" id="label-rsvp">Konfirmasi Kehadiran (RSVP)</p>
-        <form id="rsvp-form" class="rsvp-form">
-          <input type="text" id="rsvp-name" placeholder="Nama kamu" required />
-          <select id="rsvp-status">
-            <option value="Hadir">Hadir</option>
-            <option value="Ragu-ragu">Ragu-ragu</option>
-            <option value="Tidak Hadir">Tidak Hadir</option>
-          </select>
-          <textarea
-            id="rsvp-wish"
-            rows="3"
-            placeholder="Ucapan & doa untuk mempelai"
-            required
-          ></textarea>
-          <button type="submit" class="btn" id="rsvp-submit">Kirim Ucapan</button>
+    <!-- KONTEN UTAMA -->
+    <main id="mainContent" class="main-content is-locked">
+      <!-- Quote & Pembuka -->
+      <section class="section-block card-surface">
+        <p class="eyebrow">Kutipan &amp; Doa</p>
+        <blockquote id="quoteText" style="margin:0 0 8px;line-height:1.65;"></blockquote>
+        <small id="quoteSource" style="color:var(--gold);font-weight:700;"></small>
+        <hr style="border:none;border-top:1px solid rgba(154,116,50,0.25);margin:16px 0;" />
+        <p id="openingGreeting" style="font-weight:700;color:var(--maroon);margin:0 0 6px;"></p>
+        <p id="openingBody" style="margin:0;color:var(--muted);font-size:0.92rem;line-height:1.6;"></p>
+      </section>
+
+      <!-- Profil Mempelai -->
+      <section class="section-block card-surface">
+        <p class="eyebrow">Mempelai</p>
+        <h2 class="section-title script-font">Bride &amp; Groom</h2>
+        <div id="coupleContainer" class="couple-grid"></div>
+      </section>
+
+      <!-- Countdown -->
+      <section class="section-block countdown-banner">
+        <img id="countdownPhotoImg" alt="Foto hitung mundur" />
+        <div class="countdown-overlay">
+          <h2 id="countdownHeading" class="script-font" style="margin:0;font-size:2rem;">Counting The Days</h2>
+          <div class="countdown-grid">
+            <div class="cd-box"><span id="cdDays" class="cd-num">0</span><span class="cd-lbl">Hari</span></div>
+            <div class="cd-box"><span id="cdHours" class="cd-num">0</span><span class="cd-lbl">Jam</span></div>
+            <div class="cd-box"><span id="cdMins" class="cd-num">0</span><span class="cd-lbl">Menit</span></div>
+            <div class="cd-box"><span id="cdSecs" class="cd-num">0</span><span class="cd-lbl">Detik</span></div>
+          </div>
+          <button id="saveCalendarBtn" class="btn btn-light btn-sm" type="button">Save on the calendar</button>
+        </div>
+      </section>
+
+      <!-- Detail Acara -->
+      <section class="section-block card-surface">
+        <p class="eyebrow">Rangkaian Acara</p>
+        <h2 class="section-title script-font">Detail Acara</h2>
+        <div id="eventsContainer" class="stack-list"></div>
+      </section>
+
+      <!-- Love Story -->
+      <section class="section-block">
+        <div class="card-surface" style="margin-bottom:12px;">
+          <p class="eyebrow">Perjalanan Cinta</p>
+          <h2 class="section-title script-font" style="margin:0;">Love Story</h2>
+        </div>
+        <div id="loveStoryContainer"></div>
+      </section>
+
+      <!-- Live Streaming -->
+      <section id="streamingSection" class="section-block card-surface">
+        <p class="eyebrow">Siaran Langsung</p>
+        <h2 id="streamingHeading" class="section-title script-font">Live Streaming</h2>
+        <p id="streamingDesc" style="margin:0 0 14px;color:var(--muted);font-size:0.92rem;"></p>
+        <a id="streamingLink" class="btn btn-primary" target="_blank" rel="noopener">Klik Disini</a>
+      </section>
+
+      <!-- Galeri -->
+      <section class="section-block card-surface">
+        <p class="eyebrow">Momen Bahagia</p>
+        <h2 class="section-title script-font">Our Gallery</h2>
+        <div id="galleryContainer" class="gallery-grid"></div>
+      </section>
+
+      <!-- Wedding Gift -->
+      <section class="section-block card-surface">
+        <p class="eyebrow">Tanda Kasih</p>
+        <h2 id="giftHeading" class="section-title script-font">Wedding Gift</h2>
+        <p id="giftSubtitle" style="margin:0 0 14px;color:var(--muted);font-size:0.92rem;"></p>
+        <div id="accountsContainer" class="stack-list"></div>
+        <div id="physicalGiftBox" class="card-accent-left" style="margin-top:14px;"></div>
+      </section>
+
+      <!-- Dress Code & Turut Mengundang -->
+      <section id="dressCodeSection" class="section-block card-surface">
+        <p class="eyebrow">Panduan Tamu</p>
+        <h2 class="section-title script-font">Dress Code</h2>
+        <p id="dressCodeNote" style="margin:0;color:var(--muted);font-size:0.92rem;"></p>
+        <div id="swatchContainer" class="swatch-row"></div>
+      </section>
+
+      <section id="invitedSection" class="section-block card-surface">
+        <p class="eyebrow">Keluarga Besar</p>
+        <h2 class="section-title script-font">Turut Mengundang</h2>
+        <div id="invitedContainer" style="text-align:left;font-size:0.92rem;"></div>
+      </section>
+
+      <!-- Pilihan Musik -->
+      <section class="section-block card-surface">
+        <p class="eyebrow">Audio Undangan</p>
+        <h2 class="section-title script-font">Pilihan Musik</h2>
+        <div id="musicChoices" class="music-switcher"></div>
+        <div id="ytEmbedWrap" class="yt-embed-wrap">
+          <iframe id="ytIframe" allow="autoplay; encrypted-media" allowfullscreen title="Musik YouTube"></iframe>
+        </div>
+      </section>
+
+      <!-- RSVP & Dinding Ucapan -->
+      <section class="section-block card-surface">
+        <p class="eyebrow">Konfirmasi &amp; Doa</p>
+        <h2 class="section-title script-font">Best Wishes</h2>
+        <form id="rsvpForm">
+          <div class="form-field">
+            <label for="rsvpName">Nama</label>
+            <input id="rsvpName" name="name" type="text" required placeholder="Tulis nama Anda" />
+          </div>
+          <div class="form-field">
+            <label for="rsvpStatus">Kehadiran</label>
+            <select id="rsvpStatus" name="status">
+              <option value="Hadir">Hadir</option>
+              <option value="Tidak Hadir">Tidak Hadir</option>
+              <option value="Belum Pasti">Belum Pasti</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="rsvpMessage">Ucapan &amp; Doa</label>
+            <textarea id="rsvpMessage" name="message" rows="3" maxlength="300" required placeholder="Tulis ucapan dan doa terbaik..."></textarea>
+          </div>
+          <button class="btn btn-primary btn-block" type="submit">Kirim Ucapan</button>
         </form>
-        <p class="rsvp-feedback" id="rsvp-feedback" aria-live="polite"></p>
-        <div id="wishes-list" class="wishes"></div>
-      </div>
+        <div id="guestbookList" class="guestbook-list"></div>
+      </section>
 
-      <button type="button" class="btn-outline" id="back-btn">Kembali ke Cover</button>
-    </section>
-  </main>
+      <!-- Penutup & Brand Footer -->
+      <section class="section-block card-surface">
+        <p id="closingMessage" style="margin:0 0 12px;line-height:1.65;"></p>
+        <p id="closingCouple" class="script-font" style="margin:0;font-size:2rem;color:var(--maroon);"></p>
+      </section>
+
+      <footer class="section-block brand-footer">
+        <strong id="brandName" style="font-size:1.1rem;letter-spacing:0.06em;">Undangan Jawa Modern</strong>
+        <p id="brandWish" style="margin:8px 0 0;font-size:0.88rem;color:#e5d8c5;line-height:1.55;"></p>
+        <div class="social-links">
+          <a id="igLink" target="_blank" rel="noopener">Instagram</a>
+          <a id="ttLink" target="_blank" rel="noopener">TikTok</a>
+        </div>
+        <button id="backToCoverBtn" class="btn btn-outline btn-sm" style="margin-top:16px;color:#fff;border-color:rgba(255,255,255,0.45);" type="button">
+          Kembali ke Cover
+        </button>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Floating Controls -->
+  <div class="floating-toolbar" aria-label="Kontrol cepat">
+    <button id="audioToggleBtn" class="tool-btn" type="button" title="Putar / Jeda Musik">♪</button>
+    <button id="scrollToggleBtn" class="tool-btn" type="button" title="Auto Scroll">⇅</button>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <audio id="bgAudio" loop preload="none"></audio>
 
   <script src="config.js"></script>
   <script>
-    const cfg = window.INVITATION_CONFIG;
-    if (cfg) {
-      const isEn = cfg.locale === "en";
-      document.documentElement.lang = isEn ? "en" : "id";
-      document.title = isEn ? "Wedding Invitation" : "Undangan Digital";
+    (function () {
+      const cfg = window.UNDANGAN_CONFIG || {};
+      const $ = (id) => document.getElementById(id);
 
-      if (cfg.colors) {
-        const root = document.documentElement.style;
-        if (cfg.colors.bg) root.setProperty("--bg", cfg.colors.bg);
-        if (cfg.colors.text) root.setProperty("--text", cfg.colors.text);
-        if (cfg.colors.accent) root.setProperty("--accent", cfg.colors.accent);
-      }
+      const toast = (msg) => {
+        const el = $("toast");
+        el.textContent = msg;
+        el.classList.add("is-show");
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => el.classList.remove("is-show"), 2200);
+      };
 
-      document.getElementById("open-btn").textContent = isEn ? "Open Invitation" : "Buka Undangan";
-      document.getElementById("label-event").textContent = isEn ? "Event Details" : "Detail Acara";
-      document.getElementById("label-gifts").textContent = isEn ? "Wedding Gift" : "Amplop Digital";
-      document.getElementById("label-rsvp").textContent = isEn ? "RSVP & Wishes" : "Konfirmasi Kehadiran (RSVP)";
-      document.getElementById("rsvp-name").placeholder = isEn ? "Your name" : "Nama kamu";
-      document.getElementById("rsvp-wish").placeholder = isEn ? "Write your wishes" : "Ucapan & doa untuk mempelai";
-      document.getElementById("rsvp-submit").textContent = isEn ? "Send Wishes" : "Kirim Ucapan";
-      document.getElementById("back-btn").textContent = isEn ? "Back to Cover" : "Kembali ke Cover";
-
-      const statusSelect = document.getElementById("rsvp-status");
-      statusSelect.innerHTML = isEn
-        ? `<option value="Attending">Attending</option><option value="Maybe">Maybe</option><option value="Not Attending">Not Attending</option>`
-        : `<option value="Hadir">Hadir</option><option value="Ragu-ragu">Ragu-ragu</option><option value="Tidak Hadir">Tidak Hadir</option>`;
-
-      const params = new URLSearchParams(window.location.search);
-      const guest = params.get("to");
-      const greetingEl = document.getElementById("guest-greeting");
-      greetingEl.textContent = guest
-        ? (isEn ? `Dear ${guest}` : `Kepada Yth. ${guest}`)
-        : (isEn ? "Dear Honored Guest" : "Kepada Yth. Tamu Undangan");
-
-      if (cfg.couple) {
-        document.getElementById("couple-names").textContent = `${cfg.couple.bride || ""} & ${cfg.couple.groom || ""}`;
-        document.getElementById("couple-full").textContent = `${cfg.couple.brideFull || ""} & ${cfg.couple.groomFull || ""}`;
-        document.getElementById("event-date").textContent = cfg.couple.eventDateText || "";
-      }
-
-      if (cfg.assets) {
-        if (cfg.assets.bgTexture) {
-          document.getElementById("layer-bg").style.backgroundImage = `url("${cfg.assets.bgTexture}")`;
+      const hideBrokenImg = (img, src) => {
+        if (!img) return;
+        if (!src) {
+          img.style.display = "none";
+          return;
         }
-        if (cfg.assets.frameTop) {
-          document.getElementById("layer-frame").src = cfg.assets.frameTop;
-        }
-        if (cfg.assets.heroPhoto) {
-          document.getElementById("hero-photo").src = cfg.assets.heroPhoto;
-        }
-      }
+        img.src = src;
+        img.onerror = () => {
+          img.style.display = "none";
+        };
+      };
 
-      const eventsList = document.getElementById("events-list");
-      (cfg.events || []).forEach((ev) => {
-        const item = document.createElement("div");
-        item.className = "event-item";
+      const escapeHtml = (str = "") =>
+        String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
 
-        const title = document.createElement("strong");
-        title.textContent = ev.title || "";
-        const time = document.createElement("p");
-        time.textContent = ev.time || "";
-        const place = document.createElement("p");
-        place.textContent = ev.place || "";
-        const link = document.createElement("a");
-        link.href = ev.mapsUrl || "#";
-        link.target = "_blank";
-        link.rel = "noopener";
-        link.textContent = isEn ? "Open Map" : "Lihat Lokasi";
-
-        item.append(title, time, place, link);
-        eventsList.appendChild(item);
-      });
-
-      const giftsSection = document.getElementById("gifts-section");
-      const giftsList = document.getElementById("gifts-list");
-      const gifts = cfg.gifts || [];
-      if (gifts.length === 0) {
-        giftsSection.classList.add("hidden");
-      } else {
-        gifts.forEach((g) => {
-          const card = document.createElement("div");
-          card.className = "gift-item";
-
-          const bank = document.createElement("strong");
-          bank.textContent = g.bank || "";
-          const acc = document.createElement("p");
-          acc.textContent = `${g.accountNumber || ""} — a.n. ${g.accountHolder || ""}`;
-
-          const copyBtn = document.createElement("button");
-          copyBtn.type = "button";
-          copyBtn.className = "btn-sm";
-          copyBtn.textContent = isEn ? "Copy Account" : "Salin Rekening";
-          copyBtn.addEventListener("click", async () => {
-            const textToCopy = g.accountNumber || "";
-            try {
-              await navigator.clipboard.writeText(textToCopy);
-            } catch {
-              const temp = document.createElement("textarea");
-              temp.value = textToCopy;
-              document.body.appendChild(temp);
-              temp.select();
-              document.execCommand("copy");
-              temp.remove();
-            }
-            copyBtn.textContent = isEn ? "Copied!" : "Tersalin!";
-            setTimeout(() => {
-              copyBtn.textContent = isEn ? "Copy Account" : "Salin Rekening";
-            }, 1800);
-          });
-
-          card.append(bank, acc, copyBtn);
-          giftsList.appendChild(card);
-        });
-      }
-
-      const musicBtn = document.getElementById("music-btn");
-      let audio = null;
-      if (cfg.audio && cfg.audio.src) {
-        audio = new Audio(cfg.audio.src);
-        audio.loop = true;
-        musicBtn.classList.remove("hidden");
-        musicBtn.textContent = isEn ? "Music: Off" : "Musik: Off";
-
-        musicBtn.addEventListener("click", async () => {
-          if (audio.paused) {
-            try {
-              await audio.play();
-              musicBtn.textContent = isEn ? "Music: On" : "Musik: On";
-            } catch {
-              musicBtn.textContent = isEn ? "Audio Unavailable" : "Audio Gagal";
-            }
-          } else {
-            audio.pause();
-            musicBtn.textContent = isEn ? "Music: Off" : "Musik: Off";
-          }
-        });
-      }
-
-      const coverEl = document.getElementById("cover");
-      const contentEl = document.getElementById("content");
-
-      document.getElementById("open-btn").addEventListener("click", async () => {
-        coverEl.classList.add("hidden");
-        contentEl.classList.remove("hidden");
-        contentEl.scrollIntoView({ behavior: "smooth", block: "start" });
-
-        if (audio && audio.paused) {
-          try {
-            await audio.play();
-            musicBtn.textContent = isEn ? "Music: On" : "Musik: On";
-          } catch {}
-        }
-      });
-
-      document.getElementById("back-btn").addEventListener("click", () => {
-        contentEl.classList.add("hidden");
-        coverEl.classList.remove("hidden");
-      });
-
-      const storageKey = `rsvp_${cfg.themeId || "default"}`;
-      const wishesList = document.getElementById("wishes-list");
-      const rsvpForm = document.getElementById("rsvp-form");
-      const rsvpFeedback = document.getElementById("rsvp-feedback");
-
-      const loadWishes = () => {
+      // Optional remote client config from Google Sheets JSON
+      async function loadRemoteClientConfig() {
+        if (!cfg.sheets || !cfg.sheets.enabled || !cfg.sheets.clientDataUrl) return;
         try {
-          const parsed = JSON.parse(localStorage.getItem(storageKey) || "[]");
-          return Array.isArray(parsed) ? parsed : [];
-        } catch {
+          const res = await fetch(cfg.sheets.clientDataUrl, { cache: "no-store" });
+          if (!res.ok) return;
+          const data = await res.json();
+          Object.assign(cfg, data);
+        } catch (_) {}
+      }
+
+      // Guest query parameter ?to=
+      const params = new URLSearchParams(window.location.search);
+      const guestFromUrl = (params.get("to") || "").trim();
+      const guestName = guestFromUrl || (cfg.cover && cfg.cover.defaultGuest) || "Tamu Undangan";
+
+      function renderAll() {
+        const shell = $("appShell");
+        if (cfg.assets && cfg.assets.bgTexture) {
+          shell.style.backgroundImage = `url("${cfg.assets.bgTexture}")`;
+        }
+        hideBrokenImg($("frameTopImg"), cfg.assets && cfg.assets.frameTop);
+        hideBrokenImg($("gununganImg"), cfg.assets && cfg.assets.gunungan);
+        hideBrokenImg($("coverPhotoImg"), cfg.assets && cfg.assets.heroPhoto);
+
+        const cover = cfg.cover || {};
+        $("coverTitle").textContent = cover.title || "WEDDING INVITATION";
+        $("coverCouple").textContent = cover.coupleShort || "Rara & Dika";
+        $("coverDate").textContent = cover.dateText || "";
+        $("guestLabel").textContent = cover.label || "Kepada Yth.";
+        $("guestName").textContent = guestName;
+        $("openInvitationBtn").textContent = cover.ctaText || "Buka Undangan";
+        $("rsvpName").value = guestFromUrl;
+
+        // Quote
+        const q = cfg.quote || {};
+        const preset = (q.presets && q.presets[q.mode]) || {};
+        const qText = q.mode === "custom" ? (q.custom && q.custom.text) : preset.text;
+        const qSrc = q.mode === "custom" ? (q.custom && q.custom.source) : preset.source;
+        $("quoteText").textContent = qText ? `"${qText}"` : "";
+        $("quoteSource").textContent = qSrc || "";
+        $("openingGreeting").textContent = q.openingGreeting || "";
+        $("openingBody").textContent = q.openingBody || "";
+
+        // Couple
+        const bride = (cfg.couple && cfg.couple.bride) || {};
+        const groom = (cfg.couple && cfg.couple.groom) || {};
+        $("coupleContainer").innerHTML = `
+          <div>
+            <div class="portrait-photo"><img src="${escapeHtml(bride.photo || "")}" alt="${escapeHtml(bride.name || "")}" onerror="this.style.display='none'"></div>
+            <h3 style="margin:0;color:var(--maroon);">${escapeHtml(bride.name || "")}</h3>
+            <p style="margin:4px 0;font-size:0.86rem;color:var(--muted);">${escapeHtml(bride.childOrder || "")}</p>
+            <p style="margin:0;font-size:0.92rem;">${escapeHtml(bride.parents || "")}</p>
+          </div>
+          <div class="couple-amp script-font">&amp;</div>
+          <div>
+            <div class="portrait-photo"><img src="${escapeHtml(groom.photo || "")}" alt="${escapeHtml(groom.name || "")}" onerror="this.style.display='none'"></div>
+            <h3 style="margin:0;color:var(--maroon);">${escapeHtml(groom.name || "")}</h3>
+            <p style="margin:4px 0;font-size:0.86rem;color:var(--muted);">${escapeHtml(groom.childOrder || "")}</p>
+            <p style="margin:0;font-size:0.92rem;">${escapeHtml(groom.parents || "")}</p>
+          </div>
+        `;
+
+        // Countdown
+        const cd = cfg.eventCountdown || {};
+        hideBrokenImg($("countdownPhotoImg"), cd.photo);
+        $("countdownHeading").textContent = cd.heading || "Counting The Days";
+
+        // Events
+        const events = cfg.events || [];
+        $("eventsContainer").innerHTML = events.map((ev) => `
+          <div class="card-accent-left">
+            <strong style="font-size:1.05rem;color:var(--maroon);">${escapeHtml(ev.title)}</strong>
+            <div style="font-size:0.88rem;margin-top:4px;">${escapeHtml(ev.date || "")} • ${escapeHtml(ev.time || "")}</div>
+            <div style="font-size:0.9rem;font-weight:700;margin-top:4px;">${escapeHtml(ev.venue || "")}</div>
+            <div style="font-size:0.84rem;color:var(--muted);">${escapeHtml(ev.address || "")}</div>
+            ${ev.mapsUrl ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(ev.mapsUrl)}" target="_blank" rel="noopener">Open Maps</a>` : ""}
+          </div>
+        `).join("");
+
+        // Love Story
+        const stories = cfg.loveStory || [];
+        $("loveStoryContainer").innerHTML = stories.map((st) => `
+          <article class="story-card">
+            <div class="story-meta"><span>${escapeHtml(st.frame || "")}</span><span>${escapeHtml(st.date || "")}</span></div>
+            <img class="story-photo" src="${escapeHtml(st.photo || "")}" alt="${escapeHtml(st.title || "")}" onerror="this.style.display='none'">
+            <h3>${escapeHtml(st.title || "")}</h3>
+            <p>${escapeHtml(st.story || "")}</p>
+          </article>
+        `).join("");
+
+        // Live Streaming
+        const ls = cfg.liveStreaming || {};
+        $("streamingSection").style.display = ls.enabled === false ? "none" : "";
+        $("streamingHeading").textContent = ls.heading || "Live Streaming";
+        $("streamingDesc").textContent = ls.description || "";
+        $("streamingLink").textContent = ls.buttonText || "Klik Disini";
+        $("streamingLink").href = ls.url || "#";
+
+        // Gallery
+        const gallery = cfg.gallery || [];
+        $("galleryContainer").innerHTML = gallery.map((src, i) => `
+          <div class="gallery-item">
+            <img src="${escapeHtml(src)}" alt="Galeri ${i + 1}" onerror="this.style.display='none'">
+          </div>
+        `).join("");
+
+        // Gifts
+        const gifts = cfg.gifts || {};
+        $("giftHeading").textContent = gifts.heading || "Wedding Gift";
+        $("giftSubtitle").textContent = gifts.subtitle || "";
+        const accounts = gifts.accounts || [];
+        $("accountsContainer").innerHTML = accounts.map((acc) => `
+          <div class="card-accent-left">
+            <strong>${escapeHtml(acc.label)}</strong>
+            <div style="margin-top:4px;font-size:0.95rem;">${escapeHtml(acc.number)} — a.n. ${escapeHtml(acc.holder)}</div>
+            <button class="btn btn-primary btn-sm copy-btn" type="button" data-copy="${escapeHtml(acc.number)}">Salin Rekening</button>
+          </div>
+        `).join("");
+
+        const phys = gifts.physicalGift || {};
+        if (phys.enabled) {
+          $("physicalGiftBox").innerHTML = `
+            <strong>Kado Fisik</strong>
+            <div style="margin-top:4px;font-size:0.9rem;">Penerima: ${escapeHtml(phys.recipient || "")}</div>
+            <div style="font-size:0.86rem;color:var(--muted);">${escapeHtml(phys.address || "")}</div>
+            <button class="btn btn-outline btn-sm copy-btn" type="button" data-copy="${escapeHtml(phys.address || "")}">Salin Alamat</button>
+          `;
+        } else {
+          $("physicalGiftBox").style.display = "none";
+        }
+
+        // Dress Code
+        const dc = cfg.dressCode || {};
+        $("dressCodeSection").style.display = dc.enabled === false ? "none" : "";
+        $("dressCodeNote").textContent = dc.note || "";
+        $("swatchContainer").innerHTML = (dc.colors || []).map((hex) =>
+          `<span class="swatch-dot" style="background:${escapeHtml(hex)};" title="${escapeHtml(hex)}"></span>`
+        ).join("");
+
+        // Invited Families
+        const inv = cfg.invitedFamilies || {};
+        $("invitedSection").style.display = inv.enabled === false ? "none" : "";
+        $("invitedContainer").innerHTML = `
+          <p style="margin:0 0 4px;"><strong>Keluarga Mempelai Wanita:</strong></p>
+          <ul style="margin:0 0 12px;padding-left:18px;">${(inv.femaleSide || []).map((n) => `<li>${escapeHtml(n)}</li>`).join("")}</ul>
+          <p style="margin:0 0 4px;"><strong>Keluarga Mempelai Pria:</strong></p>
+          <ul style="margin:0;padding-left:18px;">${(inv.maleSide || []).map((n) => `<li>${escapeHtml(n)}</li>`).join("")}</ul>
+        `;
+
+        // Music choices
+        renderMusicChoices();
+
+        // Closing & Brand
+        const cl = cfg.closing || {};
+        $("closingMessage").textContent = cl.message || "";
+        $("closingCouple").textContent = cover.coupleShort || "";
+        $("brandName").textContent = cl.brandName || "Undangan Jawa Modern";
+        $("brandWish").textContent = cl.brandWish || "";
+        $("igLink").href = cl.instagram || "#";
+        $("ttLink").href = cl.tiktok || "#";
+
+        // Copy delegation
+        document.querySelectorAll(".copy-btn").forEach((btn) => {
+          btn.onclick = async () => {
+            const val = btn.getAttribute("data-copy") || "";
+            try {
+              await navigator.clipboard.writeText(val);
+            } catch (_) {}
+            btn.textContent = "Tersalin!";
+            toast("Berhasil disalin");
+            setTimeout(() => {
+              btn.textContent = btn.closest("#physicalGiftBox") ? "Salin Alamat" : "Salin Rekening";
+            }, 1600);
+          };
+        });
+      }
+
+      // Audio & Music Switcher
+      const audioEl = $("bgAudio");
+      let isPlaying = false;
+
+      function getActiveTrack() {
+        const m = cfg.music || {};
+        if (m.activeChoice === "custom" && m.customOverride && (m.customOverride.src || m.customOverride.youtubeId)) {
+          return m.customOverride;
+        }
+        const presets = m.presets || [];
+        return presets.find((p) => p.id === m.activeChoice) || presets[0] || { type: "audio", src: "" };
+      }
+
+      function applyMusicSource(autoplay = false) {
+        const track = getActiveTrack();
+        const ytWrap = $("ytEmbedWrap");
+        const ytIframe = $("ytIframe");
+
+        if (track.type === "youtube" && track.youtubeId) {
+          audioEl.pause();
+          isPlaying = false;
+          ytWrap.classList.add("is-open");
+          ytIframe.src = `https://www.youtube.com/embed/${encodeURIComponent(track.youtubeId)}?autoplay=${autoplay ? 1 : 0}&rel=0`;
+          $("audioToggleBtn").classList.toggle("is-active", autoplay);
+          return;
+        }
+
+        ytWrap.classList.remove("is-open");
+        ytIframe.src = "";
+        if (track.src) {
+          audioEl.src = track.src;
+          if (autoplay) {
+            audioEl.play().then(() => {
+              isPlaying = true;
+              $("audioToggleBtn").classList.add("is-active");
+            }).catch(() => {
+              toast("Tap tombol ♪ untuk memutar musik");
+            });
+          }
+        }
+      }
+
+      function renderMusicChoices() {
+        const m = cfg.music || {};
+        const presets = m.presets || [];
+        const items = [
+          ...presets.map((p) => ({ id: p.id, label: p.label })),
+          { id: "custom", label: "Custom / Link Database (MP3 / YouTube)" }
+        ];
+        $("musicChoices").innerHTML = items.map((it) => `
+          <button type="button" class="btn ${m.activeChoice === it.id ? "btn-primary" : "btn-outline"} music-opt" data-music="${escapeHtml(it.id)}">
+            ${escapeHtml(it.label)}
+          </button>
+        `).join("");
+
+        document.querySelectorAll(".music-opt").forEach((btn) => {
+          btn.onclick = () => {
+            cfg.music.activeChoice = btn.getAttribute("data-music");
+            renderMusicChoices();
+            applyMusicSource(true);
+            toast("Pilihan musik diperbarui");
+          };
+        });
+      }
+
+      $("audioToggleBtn").addEventListener("click", () => {
+        const track = getActiveTrack();
+        if (track.type === "youtube" && track.youtubeId) {
+          const open = !$("ytEmbedWrap").classList.contains("is-open");
+          $("ytEmbedWrap").classList.toggle("is-open", open);
+          $("audioToggleBtn").classList.toggle("is-active", open);
+          return;
+        }
+        if (!audioEl.src) applyMusicSource(false);
+        if (!audioEl.src) {
+          toast("File MP3 belum diisi di config.js");
+          return;
+        }
+        if (audioEl.paused) {
+          audioEl.play().then(() => {
+            isPlaying = true;
+            $("audioToggleBtn").classList.add("is-active");
+          }).catch(() => toast("Audio tidak bisa diputar di browser ini"));
+        } else {
+          audioEl.pause();
+          isPlaying = false;
+          $("audioToggleBtn").classList.remove("is-active");
+        }
+      });
+
+      // Auto-scroll (otomatis pause saat disentuh)
+      let autoScrollRaf = null;
+      let autoScrollActive = Boolean(cfg.theme && cfg.theme.autoScrollDefault);
+
+      function stepScroll() {
+        if (!autoScrollActive) return;
+        const speed = (cfg.theme && cfg.theme.autoScrollSpeed) || 0.55;
+        window.scrollBy(0, speed);
+        if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2) {
+          stopAutoScroll();
+          return;
+        }
+        autoScrollRaf = requestAnimationFrame(stepScroll);
+      }
+
+      function startAutoScroll() {
+        autoScrollActive = true;
+        $("scrollToggleBtn").classList.add("is-active");
+        cancelAnimationFrame(autoScrollRaf);
+        autoScrollRaf = requestAnimationFrame(stepScroll);
+      }
+
+      function stopAutoScroll() {
+        autoScrollActive = false;
+        $("scrollToggleBtn").classList.remove("is-active");
+        cancelAnimationFrame(autoScrollRaf);
+      }
+
+      $("scrollToggleBtn").addEventListener("click", () => {
+        if (autoScrollActive) stopAutoScroll();
+        else startAutoScroll();
+      });
+
+      ["touchstart", "wheel"].forEach((ev) => {
+        window.addEventListener(ev, () => {
+          if (autoScrollActive) stopAutoScroll();
+        }, { passive: true });
+      });
+
+      // Open / Back Cover
+      $("openInvitationBtn").addEventListener("click", () => {
+        $("mainContent").classList.remove("is-locked");
+        $("curtainOverlay").classList.add("is-open");
+        $("mainContent").scrollIntoView({ behavior: "smooth" });
+        applyMusicSource(true);
+        observeSections();
+      });
+
+      $("backToCoverBtn").addEventListener("click", () => {
+        stopAutoScroll();
+        $("coverSection").scrollIntoView({ behavior: "smooth" });
+      });
+
+      // Reveal sections
+      function observeSections() {
+        const blocks = document.querySelectorAll(".section-block");
+        if (!("IntersectionObserver" in window)) {
+          blocks.forEach((b) => b.classList.add("is-visible"));
+          return;
+        }
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("is-visible");
+              io.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        blocks.forEach((b) => io.observe(b));
+      }
+
+      // Countdown
+      function startCountdown() {
+        const target = new Date((cfg.eventCountdown && cfg.eventCountdown.targetISO) || "2027-01-19T08:00:00+07:00").getTime();
+        const tick = () => {
+          const diff = Math.max(0, target - Date.now());
+          $("cdDays").textContent = Math.floor(diff / 86400000);
+          $("cdHours").textContent = Math.floor((diff % 86400000) / 3600000);
+          $("cdMins").textContent = Math.floor((diff % 3600000) / 60000);
+          $("cdSecs").textContent = Math.floor((diff % 60000) / 1000);
+        };
+        tick();
+        setInterval(tick, 1000);
+      }
+
+      // Save .ics
+      $("saveCalendarBtn").addEventListener("click", () => {
+        const cd = cfg.eventCountdown || {};
+        const title = cd.calendarTitle || "Pernikahan";
+        const loc = cd.calendarLocation || "";
+        const ics = [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "BEGIN:VEVENT",
+          `SUMMARY:${title}`,
+          `LOCATION:${loc}`,
+          "DTSTART:20270119T010000Z",
+          "END:VEVENT",
+          "END:VCALENDAR"
+        ].join("\r\n");
+        const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "undangan.ics";
+        a.click();
+        URL.revokeObjectURL(url);
+        toast("Kalender diunduh");
+      });
+
+      // RSVP localStorage + optional Google Sheets POST
+      const storageKey = (cfg.sheets && cfg.sheets.storageKey) || "undangan_jawa01_rsvp_v1";
+
+      function readWishes() {
+        try {
+          return JSON.parse(localStorage.getItem(storageKey) || "[]");
+        } catch (_) {
           return [];
         }
-      };
-
-      const renderWishes = () => {
-        const saved = loadWishes();
-        wishesList.innerHTML = "";
-        saved.forEach((item) => {
-          const box = document.createElement("div");
-          box.className = "wish-item";
-
-          const nameEl = document.createElement("strong");
-          nameEl.textContent = item.name || "";
-          const statusEl = document.createElement("span");
-          statusEl.textContent = ` (${item.status || ""})`;
-          const wishEl = document.createElement("p");
-          wishEl.textContent = item.wish || "";
-
-          box.append(nameEl, statusEl, wishEl);
-          wishesList.appendChild(box);
-        });
-      };
-
-      if (guest) {
-        document.getElementById("rsvp-name").value = guest;
       }
-      renderWishes();
 
-      rsvpForm.addEventListener("submit", (e) => {
+      function renderWishes(list) {
+        $("guestbookList").innerHTML = list.map((item) => `
+          <div class="wish-item">
+            <div class="wish-head">
+              <strong>${escapeHtml(item.name)}</strong>
+              <span class="wish-badge">${escapeHtml(item.status)}</span>
+            </div>
+            <p style="margin:0;font-size:0.88rem;line-height:1.5;">${escapeHtml(item.message)}</p>
+          </div>
+        `).join("");
+      }
+
+      $("rsvpForm").addEventListener("submit", async (e) => {
         e.preventDefault();
-        const name = document.getElementById("rsvp-name").value.trim();
-        const status = statusSelect.value;
-        const wish = document.getElementById("rsvp-wish").value.trim();
-        if (!name || !wish) return;
+        const entry = {
+          name: $("rsvpName").value.trim(),
+          status: $("rsvpStatus").value,
+          message: $("rsvpMessage").value.trim(),
+          time: new Date().toISOString()
+        };
+        if (!entry.name || !entry.message) return;
 
-        const saved = loadWishes();
-        saved.unshift({ name, status, wish });
-        localStorage.setItem(storageKey, JSON.stringify(saved.slice(0, 50)));
+        const list = [entry, ...readWishes()];
+        localStorage.setItem(storageKey, JSON.stringify(list));
+        renderWishes(list);
+        $("rsvpMessage").value = "";
+        toast("Ucapan tersimpan");
 
-        document.getElementById("rsvp-wish").value = "";
-        rsvpFeedback.textContent = isEn
-          ? "Thank you, your RSVP & wishes are saved."
-          : "Terima kasih, konfirmasi & ucapanmu sudah tercatat.";
-        renderWishes();
+        if (cfg.sheets && cfg.sheets.enabled && cfg.sheets.rsvpPostUrl) {
+          try {
+            await fetch(cfg.sheets.rsvpPostUrl, {
+              method: "POST",
+              mode: "no-cors",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(entry)
+            });
+          } catch (_) {}
+        }
       });
-    }
+
+      (async function init() {
+        await loadRemoteClientConfig();
+        renderAll();
+        renderWishes(readWishes());
+        startCountdown();
+        if (autoScrollActive) startAutoScroll();
+      })();
+    })();
   </script>
 </body>
 </html>
