@@ -8,7 +8,7 @@ window.UNDANGAN_CONFIG = {
     clientDataUrl: "",
     rsvpPostUrl: "",
     rsvpGetUrl: "",
-    storageKey: "undangan_jawa01_rsvp_v3"
+    storageKey: "undangan_jawa01_rsvp_v4"
   },
 
   theme: {
@@ -17,7 +17,7 @@ window.UNDANGAN_CONFIG = {
     animationPreset: "curtain-jawa",
     autoCurtainOpenMs: 260,
     autoScrollDefault: false,
-    autoScrollSpeed: 0.22,
+    autoScrollSpeed: 0.45,
     showAdminPanelByDefault: false,
     sections: {
       unduhMantu: true,
@@ -101,7 +101,7 @@ window.UNDANGAN_CONFIG = {
       time: "08.00 - 10.00 WIB",
       venue: "Pendopo Agung, Jakarta",
       address: "Jl. Contoh No. 10, Jakarta Selatan",
-      mapsUrl: "https://maps.google.com/?q=Pendopo+Agung+Jakarta"
+      mapsUrl: "https://www.google.com/maps/dir/?api=1&destination=-6.2088,106.8456"
     },
     {
       key: "resepsi",
@@ -110,7 +110,7 @@ window.UNDANGAN_CONFIG = {
       time: "11.00 - 14.00 WIB",
       venue: "Gedung Serbaguna, Jakarta",
       address: "Jl. Contoh No. 12, Jakarta Selatan",
-      mapsUrl: "https://maps.google.com/?q=Gedung+Serbaguna+Jakarta"
+      mapsUrl: "https://www.google.com/maps/dir/?api=1&destination=-6.2297,106.8295"
     },
     {
       key: "unduhMantu",
@@ -119,7 +119,7 @@ window.UNDANGAN_CONFIG = {
       time: "10.00 WIB - Selesai",
       venue: "Kediaman Mempelai Pria",
       address: "Jl. Melati No. 5, Sleman, DI Yogyakarta",
-      mapsUrl: "https://maps.google.com/?q=Sleman+Yogyakarta"
+      mapsUrl: "https://www.google.com/maps/dir/?api=1&destination=-7.7156,110.3556"
     }
   ],
 
@@ -213,7 +213,7 @@ window.UNDANGAN_CONFIG = {
   closing: {
     message: "Menjadi sebuah kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.",
     brandLabel: "Tema Adat Jawa 01 by Umomen.id",
-    coupleWish: "Selamat menempuh hidup baru untuk Rara & Dika—semoga senantiasa rukun, penuh cinta, dan diberkahi. Terima kasih atas kepercayaannya sudah menggunakan brand kami.",
+    coupleWish: "Turut berbahagia untuk Rara & Dika—semoga rumah tangganya selalu rukun, hangat, dan penuh berkah. Matur nuwun sanget sampun pitados dhateng Umomen.id.",
     tiktok: "https://tiktok.com/",
     instagram: "https://instagram.com/"
   }

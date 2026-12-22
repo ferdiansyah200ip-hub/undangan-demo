@@ -56,12 +56,13 @@
       </aside>
 
       <section class="section-block card-surface">
-        <p class="eyebrow">Kutipan &amp; Doa</p>
-        <blockquote id="quoteText" style="margin:0 0 8px;font-size:1.12rem;line-height:1.7;"></blockquote>
-        <small id="quoteSource" style="color:var(--gold);font-weight:700;font-size:0.95rem;"></small>
+        <p class="eyebrow">Salam &amp; Pembuka</p>
+        <p id="openingGreeting" style="font-weight:700;color:var(--maroon);margin:0 0 6px;font-size:1.15rem;"></p>
+        <p id="openingBody" style="margin:0;color:var(--muted);font-size:1.05rem;line-height:1.68;"></p>
         <hr style="border:none;border-top:1px solid rgba(154,116,50,0.25);margin:16px 0;" />
-        <p id="openingGreeting" style="font-weight:700;color:var(--maroon);margin:0 0 6px;font-size:1.08rem;"></p>
-        <p id="openingBody" style="margin:0;color:var(--muted);font-size:1rem;line-height:1.65;"></p>
+        <p class="eyebrow">Kutipan &amp; Doa</p>
+        <blockquote id="quoteText" style="margin:0 0 8px;font-size:1.12rem;line-height:1.72;"></blockquote>
+        <small id="quoteSource" style="color:var(--gold);font-weight:700;font-size:0.96rem;"></small>
       </section>
 
       <section class="section-block card-surface">
@@ -203,7 +204,6 @@
       const $ = (id) => document.getElementById(id);
       const params = new URLSearchParams(window.location.search);
 
-      // Override visibility via URL query (berguna untuk admin/operator)
       cfg.theme = cfg.theme || {};
       cfg.theme.sections = cfg.theme.sections || {};
       if (params.get("hideUnduhMantu") === "1") cfg.theme.sections.unduhMantu = false;
@@ -228,7 +228,6 @@
       const escapeHtml = (str = "") =>
         String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-      // Tirai langsung terbuka otomatis setelah load agar tidak pernah memblokir klik pertama
       const curtain = $("curtainOverlay");
       const openCurtain = () => {
         curtain.classList.add("is-open");
@@ -250,7 +249,7 @@
             <div style="font-size:1rem;">${escapeHtml(ev.date || "")} • ${escapeHtml(ev.time || "")}</div>
             <div style="font-size:1.05rem;font-weight:700;margin-top:6px;color:var(--maroon-dark);">${escapeHtml(ev.venue || "")}</div>
             <div style="font-size:0.95rem;color:var(--muted);">${escapeHtml(ev.address || "")}</div>
-            ${ev.mapsUrl ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(ev.mapsUrl)}" target="_blank" rel="noopener">Open Maps</a>` : ""}
+            ${ev.mapsUrl ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(ev.mapsUrl)}" target="_blank" rel="noopener">Rute &amp; Maps</a>` : ""}
           </div>
         `).join("");
       }
@@ -285,10 +284,10 @@
         const preset = (q.presets && q.presets[q.mode]) || {};
         const qText = q.mode === "custom" ? (q.custom && q.custom.text) : preset.text;
         const qSrc = q.mode === "custom" ? (q.custom && q.custom.source) : preset.source;
-        $("quoteText").textContent = qText ? `"${qText}"` : "";
-        $("quoteSource").textContent = qSrc || "";
         $("openingGreeting").textContent = q.openingGreeting || "";
         $("openingBody").textContent = q.openingBody || "";
+        $("quoteText").textContent = qText ? `"${qText}"` : "";
+        $("quoteSource").textContent = qSrc || "";
 
         const bride = (cfg.couple && cfg.couple.bride) || {};
         const groom = (cfg.couple && cfg.couple.groom) || {};
@@ -391,18 +390,11 @@
           $("adminPanel").classList.add("is-open");
           $("toggleUnduhMantu").checked = cfg.theme.sections.unduhMantu !== false;
           $("toggleLiveStreaming").checked = cfg.theme.sections.liveStreaming !== false;
-          $("toggleUnduhMantu").onchange = (e) => {
-            cfg.theme.sections.unduhMantu = e.target.checked;
-            renderEvents();
-          };
-          $("toggleLiveStreaming").onchange = (e) => {
-            cfg.theme.sections.liveStreaming = e.target.checked;
-            renderStreaming();
-          };
+          $("toggleUnduhMantu").onchange = (e) => { cfg.theme.sections.unduhMantu = e.target.checked; renderEvents(); };
+          $("toggleLiveStreaming").onchange = (e) => { cfg.theme.sections.liveStreaming = e.target.checked; renderStreaming(); };
         }
       }
 
-      // Musik di popover ikon ♪
       const audioEl = $("bgAudio");
       let isPlaying = false;
 
@@ -433,10 +425,7 @@
         if (track.src) {
           audioEl.src = track.src;
           if (autoplay) {
-            audioEl.play().then(() => {
-              isPlaying = true;
-              $("audioToggleBtn").classList.add("is-active");
-            }).catch(() => {});
+            audioEl.play().then(() => { isPlaying = true; $("audioToggleBtn").classList.add("is-active"); }).catch(() => {});
           }
         }
       }
@@ -483,18 +472,25 @@
       });
       $("closeMusicPopover").addEventListener("click", () => $("musicPopover").classList.remove("is-open"));
 
-      // Auto-scroll halus (0.22 px/frame)
+      // Auto-scroll halus dengan akumulator sub-pixel supaya selalu bergerak
       let autoScrollRaf = null;
       let autoScrollActive = Boolean(cfg.theme.autoScrollDefault);
+      let scrollRemainder = 0;
 
       function stepScroll() {
         if (!autoScrollActive) return;
-        const speed = cfg.theme.autoScrollSpeed ?? 0.22;
-        window.scrollBy(0, speed);
+        const speed = cfg.theme.autoScrollSpeed ?? 0.45;
+        scrollRemainder += speed;
+        const step = Math.floor(scrollRemainder);
+        if (step >= 1) {
+          window.scrollBy({ top: step, left: 0, behavior: "instant" });
+          scrollRemainder -= step;
+        }
         if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2) { stopAutoScroll(); return; }
         autoScrollRaf = requestAnimationFrame(stepScroll);
       }
       function startAutoScroll() {
+        scrollRemainder = 0;
         autoScrollActive = true;
         $("scrollToggleBtn").classList.add("is-active");
         cancelAnimationFrame(autoScrollRaf);
@@ -502,6 +498,7 @@
       }
       function stopAutoScroll() {
         autoScrollActive = false;
+        scrollRemainder = 0;
         $("scrollToggleBtn").classList.remove("is-active");
         cancelAnimationFrame(autoScrollRaf);
       }
@@ -527,7 +524,7 @@
         if (!("IntersectionObserver" in window)) { blocks.forEach((b) => b.classList.add("is-visible")); return; }
         const io = new IntersectionObserver((entries) => {
           entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); } });
-        }, { threshold: 0.1 });
+        }, { threshold: 0.08 });
         blocks.forEach((b) => io.observe(b));
       }
 
@@ -554,7 +551,7 @@
         toast("Kalender diunduh");
       });
 
-      const storageKey = (cfg.sheets && cfg.sheets.storageKey) || "undangan_jawa01_rsvp_v3";
+      const storageKey = (cfg.sheets && cfg.sheets.storageKey) || "undangan_jawa01_rsvp_v4";
       const readWishes = () => { try { return JSON.parse(localStorage.getItem(storageKey) || "[]"); } catch (_) { return []; } };
       const renderWishes = (list) => {
         $("guestbookList").innerHTML = list.map((item) => `
